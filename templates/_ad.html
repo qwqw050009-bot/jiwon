@@ -1,10 +1,12 @@
 {# 애드센스 디스플레이 유닛.
    site.adsense_slots[key] 가 있을 때만 그린다. ID가 비어 있으면
    빈 박스를 남기지 않고, 페이지 <head>의 자동 광고만 동작한다.
+   noindex 페이지(마감·얇은 공고, 입찰 상세, 작은 조합 목록)에는 광고를 넣지 않는다.
+   애드센스 '가치가 별로 없는 콘텐츠' 심사에서 얇은 페이지에 광고가 붙는 것을 막는다.
    key: list_top / list_mid / list_bottom / detail_mid / detail_bottom #}
 {% macro ad_slot(key) %}
 {% set slot_id = (site.adsense_slots or {}).get(key, '') %}
-{% if site.adsense_client and slot_id %}
+{% if site.adsense_client and slot_id and not noindex and not no_ads %}
 <aside class="ad-slot{% if key.endswith('bottom') %} ad-slot--bottom{% elif key.endswith('mid') %} ad-slot--mid{% endif %}" data-ad-pos="{{ key }}" aria-label="광고">
   <ins class="adsbygoogle"
        style="display:block"

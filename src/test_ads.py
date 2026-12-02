@@ -76,10 +76,24 @@ def test_emit_without_static_copy_still_writes():
             build.ROOT = orig
 
 
+def test_no_ad_code_on_noindex_pages():
+    """noindex 페이지(마감·얇은 공고 등)에는 광고 슬롯·로더를 넣지 않는다."""
+    site = {"adsense_client": "ca-pub-2738052782253666",
+            "adsense_slots": {"detail_mid": "123"}}
+    src = '{% from "_ad.html" import ad_slot with context %}{{ ad_slot("detail_mid") }}'
+    tpl = build.env.from_string(src)
+    assert "adsbygoogle" in tpl.render(site=site, noindex=False)
+    assert "adsbygoogle" not in tpl.render(site=site, noindex=True)
+    assert "adsbygoogle" not in tpl.render(site=site, no_ads=True)
+    base = open(os.path.join(build.ROOT, "templates", "base.html"), encoding="utf-8").read()
+    assert base.count("site.adsense_client and not no_ads and not noindex") == 2
+
+
 if __name__ == "__main__":
     test_ads_txt_always_has_known_pub_and_newline()
     test_headers_mark_ads_txt_plain_and_cacheable()
     test_redirects_do_not_swallow_ads_txt()
     test_emit_writes_dist_root_not_static_subdir()
     test_emit_without_static_copy_still_writes()
+    test_no_ad_code_on_noindex_pages()
     print("ads tests ok")
