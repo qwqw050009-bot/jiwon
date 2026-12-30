@@ -154,7 +154,7 @@ def _table(head, rows):
     b = "".join("<tr>" + "".join(
         (f"<th>{html.escape(str(c))}</th>" if i == 0 else f"<td>{html.escape(str(c))}</td>")
         for i, c in enumerate(r)) + "</tr>" for r in rows)
-    return f'<div class="tbl-wrap"><table class="cmp"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+    return f'<div class="tbl-wrap"><table class="tbl"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
 
 def _basis(s):

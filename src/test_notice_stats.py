@@ -68,10 +68,20 @@ def test_no_manual_ad_units_before_approval():
     assert config.SITE["adsense_client"]
 
 
+def test_tables_do_not_share_button_class():
+    """.cmp 는 비교 버튼(글자 숨김)이다. 표에 쓰면 표 글자가 안 보인다(2026-12-31)."""
+    root = os.path.join(os.path.dirname(__file__), "..")
+    for d in ("templates", "src"):
+        for f in os.listdir(os.path.join(root, d)):
+            if f.endswith((".html", ".py")) and not f.startswith("test_"):
+                assert '<table class="cmp"' not in open(os.path.join(root, d, f), encoding="utf-8").read(), f
+
+
 if __name__ == "__main__":
     test_counts_are_exact()
     test_archive_and_rows_merge_by_id()
     test_small_sample_makes_no_page()
     test_expanded_guides_are_wired_and_longer()
     test_no_manual_ad_units_before_approval()
+    test_tables_do_not_share_button_class()
     print("notice stats tests ok")

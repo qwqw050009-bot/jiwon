@@ -55,7 +55,7 @@ MORE = {
 </ol>
 <h2>마감이 가까운 공고, 낼까 말까</h2>
 <p>남은 날보다 필요한 날이 길면 미련 없이 넘기는 것도 방법입니다. 대략 아래처럼 나누면 판단이 빨라집니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>남은 날</th><th>낼 만한 공고</th><th>넘길 공고</th></tr></thead>
 <tbody>
 <tr><th>1~2일</th><td>신청서 한두 장, 증명서를 온라인으로 바로 떼는 사업</td><td>사업계획서·견적서·확인서가 새로 필요한 사업</td></tr>
@@ -67,7 +67,7 @@ MORE = {
     "grant-settlement": """
 <h2>가정 사례 — 1,000만 원짜리 사업의 돈 흐름</h2>
 <p>총사업비 1,000만 원, 지원 70%, 자기부담 30%인 홍보물 제작 사업을 가정해 보겠습니다. 부가가치세는 지원하지 않는 조건입니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>항목</th><th>금액</th><th>누가 내나</th></tr></thead>
 <tbody>
 <tr><th>공급가액</th><td>1,000만 원</td><td>지원금 700만 원 + 자기부담 300만 원</td></tr>
@@ -103,7 +103,7 @@ MORE = {
 </ul>
 <h2>같은 말, 다른 결과 — 고쳐 쓴 예</h2>
 <p>아래는 설명을 위해 만든 가정입니다. 평가표의 '필요성'과 '실현 가능성' 칸에서 점수가 갈리는 모습입니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>칸</th><th>점수가 안 나오는 문장</th><th>고친 문장</th></tr></thead>
 <tbody>
 <tr><th>필요성</th><td>온라인 판매가 중요해져 홍보가 필요합니다.</td><td>매출 중 온라인 비중이 8%입니다. 재구매 고객 40명에게 물으니 26명이 온라인 주문을 원했습니다.</td></tr>
@@ -129,7 +129,7 @@ MORE = {
 <p>개인사업자는 대표자 본인의 증명서가 사업체의 증명서 역할을 합니다. 법인은 법인 이름으로 떼고, 공고에 따라 대표자 개인의 증명서를 하나 더 요구하기도 합니다.
 공동대표라면 전원의 서류가 필요한지 확인하세요. 한 사람 것만 내서 보완 요청을 받는 일이 잦습니다.</p>
 <h2>마감일에서 거꾸로 잡는 일정</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>시점</th><th>할 일</th></tr></thead>
 <tbody>
 <tr><th>2주 전</th><td>체납 조회만 먼저 합니다. 문제가 있으면 풀 시간이 남아 있습니다.</td></tr>
@@ -142,7 +142,7 @@ MORE = {
     "youth-age": """
 <h2>생일로 계산해 보기</h2>
 <p>1986년 9월 15일생인 사람을 가정하고 '39세'가 들어간 두 문구에 넣어 보겠습니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>기준일</th><th>만 나이</th><th>만 39세 이하</th><th>만 39세 미만</th></tr></thead>
 <tbody>
 <tr><th>2025년 9월 14일</th><td>38세</td><td>가능</td><td>가능</td></tr>
@@ -165,7 +165,7 @@ MORE = {
     "sme-types": """
 <h2>같은 500만 원이라도 남는 돈이 다릅니다</h2>
 <p>종류를 가르는 이유는 이름이 아니라 내 통장에 생기는 변화 때문입니다. 아래는 비교를 위한 가정입니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>종류</th><th>받는 모습</th><th>나중에 할 일</th></tr></thead>
 <tbody>
 <tr><th>보조금 500만 원</th><td>정해진 항목에 쓰고 돈을 받음</td><td>증빙을 내고 정산. 갚지 않음</td></tr>
@@ -186,7 +186,7 @@ MORE = {
 """,
     "workplace-region": """
 <h2>상황별로 어디 공고를 보나</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>상황 (가정)</th><th>먼저 볼 목록</th><th>확인할 문구</th></tr></thead>
 <tbody>
 <tr><th>집은 서울, 가게는 수원</th><td>경기</td><td>대표자 거주지 조건이 따로 있는지</td></tr>
@@ -207,7 +207,7 @@ MORE = {
     "voucher-vs-selection": """
 <h2>준비 시간으로 비교하기</h2>
 <p>아래는 처음 신청하는 1인 사업자를 가정한 대략의 시간입니다. 사업마다 다르지만, 어디에 시간을 써야 하는지는 비슷합니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>할 일</th><th>바우처형</th><th>경쟁 심사형</th></tr></thead>
 <tbody>
 <tr><th>자격 확인</th><td>1시간</td><td>1시간</td></tr>
@@ -228,7 +228,7 @@ MORE = {
 """,
     "deadline-alert": """
 <h2>캘린더, 메일 알림, 스크랩은 쓰임이 다릅니다</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>방법</th><th>잘하는 일</th><th>못하는 일</th></tr></thead>
 <tbody>
 <tr><th>캘린더 구독</th><td>내 일정 옆에서 마감일을 보여줌</td><td>상시 공고, 키워드로 고르기</td></tr>
@@ -249,7 +249,7 @@ MORE = {
 """,
     "pitch-eval": """
 <h2>자주 나오는 질문과 답의 뼈대</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>질문</th><th>묻는 이유</th><th>답에 넣을 것</th></tr></thead>
 <tbody>
 <tr><th>이미 비슷한 제품이 있지 않나요?</th><td>시장을 조사했는지</td><td>경쟁 제품 두세 개의 이름과 가격, 내가 다른 한 가지</td></tr>
@@ -272,7 +272,7 @@ MORE = {
     "aply-trgt-check": """
 <h2>가정 사례로 걸러 보기</h2>
 <p>경기도 안양에서 2022년 5월에 개업한 직원 3명의 식품 제조업체를 가정하고, 네 공고에 넣어 보겠습니다. 오늘은 2026년 1월이라고 하겠습니다.</p>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>공고의 조건</th><th>판단</th><th>이유</th></tr></thead>
 <tbody>
 <tr><th>창업 3년 이내, 전국</th><td>불가</td><td>개업한 지 3년 8개월이 지남</td></tr>
@@ -289,7 +289,7 @@ MORE = {
 """,
     "docs-checklist": """
 <h2>이름이 비슷해 잘못 내는 서류</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>요구한 서류</th><th>잘못 내기 쉬운 서류</th><th>차이</th></tr></thead>
 <tbody>
 <tr><th>사업자등록증명</th><td>사업자등록증 사본</td><td>증명은 발급일이 찍힌 새 서류입니다. 사본으로 대신할 수 있는지는 공고에 따릅니다.</td></tr>
