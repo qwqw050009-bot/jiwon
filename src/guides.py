@@ -9,9 +9,14 @@
 
 각 항목은 (slug, h1, desc, content) 튜플.
 """
+import guides_more
+
 
 # 허브 카드 태그. 새 가이드를 추가하면 여기와 build() 목록을 같이 넣는다.
 TAGS = {
+    "deadline-stats": ("통계", "tag-strategy"),
+    "apply-method-stats": ("통계", "tag-strategy"),
+    "eligibility-stats": ("통계", "tag-strategy"),
     "start": ("시작하기", "tag-start"),
     "find-by-deadline": ("시작하기", "tag-start"),
     "aply-trgt-check": ("기초", "tag-basic"),
@@ -55,11 +60,11 @@ GUIDES_UPDATED = "2026-10-14"
 
 
 def updated_of(slug):
-    return GUIDES_UPDATED
+    return guides_more.MORE_UPDATED if slug in guides_more.MORE else GUIDES_UPDATED
 
 
 def build():
-    return _build1() + _build2()
+    return guides_more.apply(_build1() + _build2())
 
 
 def _build1():

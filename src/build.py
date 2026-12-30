@@ -47,6 +47,7 @@ import kstartup
 import ics
 import pages as static_pages
 import guides
+import notice_stats
 import intros
 import serp
 import districts as distmod
@@ -728,6 +729,9 @@ def website_ld():
     }, ensure_ascii=False)
 
 
+NOTICE_STATS = {}   # main() 이 채운다. 분야·시도 허브 문단과 통계 가이드가 같이 쓴다.
+
+
 def render_list(path, h1, lede, items, title=None, desc=None, blocks=None,
                 intro=None, intro_paras=None, faqs=None, faq_jsonld=None,
                 sel_region=None, sel_category=None, sel_district=None, today=0,
@@ -740,6 +744,10 @@ def render_list(path, h1, lede, items, title=None, desc=None, blocks=None,
         intros.ad_plan(n_for_ads, has_sections=bool(sections),
                        hub=path.startswith(("/region/", "/category/"))), SITE)
     crumbs = crumbs or []
+    if intro_paras and items and sum(bool(x) for x in path.split("/")) == 2:
+        hs = notice_stats.hub_sentence(NOTICE_STATS.get("s"), path, sel_region or sel_category or "")
+        if hs:
+            intro_paras = list(intro_paras) + [hs]
     if intro_paras and path.startswith(("/region/", "/category/")) and items:
         st = detail_extra.list_stats(tally_items if tally_items is not None else items)
         if st:
@@ -965,6 +973,7 @@ def main():
     with open(seen_path, "w", encoding="utf-8") as f:
         json.dump(sorted({a["id"] for a in rows} | seen), f)
     new_cnt = sum(1 for a in rows if a["is_new"])
+    NOTICE_STATS["s"] = notice_stats.compute(_load_archive(), rows)
 
     cats = {c["name"]: c for c in config.CATEGORIES}
     regs = {r["name"]: r for r in config.REGIONS}
@@ -1300,8 +1309,9 @@ def main():
             crumbs.append({"name": a.get("category") or "분야",
                            "url": f"/category/{cslug}/"})
         crumbs.append({"name": a.get("title") or "공고", "url": npath})
-        faqs = detail_faq.notice_faqs(a)
-        howto = detail_faq.notice_howto(a)
+        # 지원 공고 상세에는 문답·신청 순서를 넣지 않는다. 위 표의 값을 문장으로 되풀이할 뿐이라
+        # 수천 쪽이 같은 틀로 보였다(애드센스 '가치가 별로 없는 콘텐츠'). 일반 안내는 가이드에 둔다.
+        faqs, howto = [], []
         rel_ids = [x.get("id") for x in rel]
         compare = detail_extra.compare_rows(a, pool, limit=5, exclude=rel_ids)
         agency = detail_extra.agency_others(
@@ -1328,11 +1338,8 @@ def main():
             site=SITE, path=npath, page="detail", section="support",
             title=serp.notice_title(a),
             desc=serp.notice_desc(a), a=a, related=rel,
-            jsonld=ld, faq_jsonld=intros.faq_jsonld(faqs),
-            faqs=faqs, howto=howto,
-            howto_jsonld=detail_faq.howto_jsonld(
-                f"{a.get('title') or '지원사업'} 신청 순서",
-                serp.notice_desc(a), howto),
+            jsonld=ld, faq_jsonld="",
+            faqs=faqs, howto=howto, howto_jsonld="",
             crumbs=crumbs, crumb_jsonld=crumb_ld(crumbs),
             collected_at=a.get("collected_at") or env.globals.get("collected_at") or "",
         )
@@ -1382,7 +1389,11 @@ def main():
         **_crumbs_kw([{"name": "홈", "url": "/"}, {"name": "캘린더", "url": "/calendar/"}])))
 
     # 가이드 (검색 유입용 상시 콘텐츠 — 공고와 달리 매일 안 바뀐다)
+    # 자체 집계 통계 3편은 날마다 다시 세므로 수정일을 오늘로 적는다.
+    stat_guides = notice_stats.guide_pages(NOTICE_STATS.get("s"))
+    stat_slugs = {g[0] for g in stat_guides}
     guide_list = guides.build()
+    guide_list = guide_list[:1] + stat_guides + guide_list[1:]
     def _guide_card(slug, h1, desc):
         tag_name, tag_cls = guides.tag_of(slug)
         return (f'<a class="guide-card" href="/guide/{slug}/">'
@@ -1410,7 +1421,7 @@ def main():
                 '<p class="note">공고문·신청서가 HWP 파일이라 열리지 않거나, 여러 서류를 PDF 하나로 묶어 '
                 '용량 제한에 맞춰야 한다면 <a href="https://schemaextract.shop/support-docs-pdf">HWP도우미의 제출 서류 PDF 만들기</a>'
                 '를 쓰세요. 파일은 업로드되지 않고 내 브라우저 안에서만 처리됩니다.</p>')
-        upd = guides.updated_of(slug)
+        upd = dl.today_kst().isoformat() if slug in stat_slugs else guides.updated_of(slug)
         article = {
             "@context": "https://schema.org", "@type": "Article",
             "headline": h1, "description": desc, "inLanguage": "ko-KR",
