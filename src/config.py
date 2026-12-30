@@ -22,6 +22,11 @@ def formspree_url(raw=None):
     return ""
 
 
+# 애드센스 사이트 승인 여부. 승인 전에는 수동 광고 단위를 그리지 않는다(빈 자리 방지).
+# <head> 의 애드센스 코드와 ads.txt 는 심사에 필요하므로 이 값과 상관없이 남는다.
+# magampan.com 이 '준비됨'이 되면 True 로 바꾼다.
+ADSENSE_APPROVED = False
+
 SITE = {
     "name": "지원사업 마감판",
     "tagline": "오늘 마감되는 정부지원사업부터 봅니다",
@@ -37,7 +42,7 @@ SITE = {
         "list_bottom": "4637432707",
         "detail_mid": "2468591054",
         "detail_bottom": "3482289820",
-    },
+    } if ADSENSE_APPROVED else {},
     "allow_index": True,                   # 도메인 연결 완료 (2026-09-04)
     "ga_id": "",                           # ← G-XXXXXXX (선택)
     "google_site_verification": "Gu5i_F8dMB1UeRpB-399OCLdtPoVFe1e3Ed2opMQIbQ",

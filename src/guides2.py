@@ -185,7 +185,7 @@ def build():
 뜨니, 소관기관 칸을 보고 구분해 두면 순서를 정하기 쉽습니다.</p>
 
 <h2>한눈에 비교</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th></th><th>중앙부처·공공기관</th><th>시·도·시군구</th></tr></thead>
 <tbody>
 <tr><th>대상 지역</th><td>대개 전국</td><td>관내 사업장(때로 주민등록까지)</td></tr>
@@ -278,7 +278,7 @@ def build():
 떨어지는 경우도 있습니다.</p>
 
 <h2>대표적인 기준</h2>
-<div class="tbl-wrap"><table class="cmp">
+<div class="tbl-wrap"><table class="tbl">
 <thead><tr><th>근거</th><th>나이</th></tr></thead>
 <tbody>
 <tr><td>청년기본법</td><td>만 19~34세</td></tr>

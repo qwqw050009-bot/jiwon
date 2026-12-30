@@ -139,10 +139,10 @@
   {% if compare %}
   <section class="sec compare" id="compare">
     <h2>비슷한 공고 비교</h2>
-    <div class="tbl-wrap"><table class="cmp">
+    <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>공고</th><th>마감</th><th>지원 규모</th><th>공통점</th></tr></thead>
       <tbody>
-        <tr class="cmp-self"><td>{{ a.title }} (이 공고)</td><td>{{ a.dlabel }}{% if a.apply_end and a.period_type != 'always' %} · {{ a.apply_end }}{% endif %}</td><td>{{ a.amount_card or '본문 표기 없음' }}</td><td>—</td></tr>
+        <tr class="tbl-self"><td>{{ a.title }} (이 공고)</td><td>{{ a.dlabel }}{% if a.apply_end and a.period_type != 'always' %} · {{ a.apply_end }}{% endif %}</td><td>{{ a.amount_card or '본문 표기 없음' }}</td><td>—</td></tr>
         {% for c in compare %}
         <tr><td><a href="/notice/{{ c.id }}/">{{ c.title }}</a><small>{{ c.org }}</small></td><td>{{ c.dlabel }}{% if c.deadline %} · {{ c.deadline }}{% endif %}</td><td>{{ c.amount or '본문 표기 없음' }}</td><td>{{ c.why }}</td></tr>
         {% endfor %}

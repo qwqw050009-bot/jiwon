@@ -100,10 +100,10 @@
   {% if compare %}
   <section class="sec compare" id="compare">
     <h2>비슷한 입찰 비교</h2>
-    <div class="tbl-wrap"><table class="cmp">
+    <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>입찰</th><th>마감</th><th>추정가격</th><th>공통점</th></tr></thead>
       <tbody>
-        <tr class="cmp-self"><td>{{ a.title }} (이 입찰)</td><td>{{ a.dlabel }}{% if a.close_dt %} · {{ a.close_dt[:16] }}{% endif %}</td><td>{{ a.budget_card or '원문 확인' }}</td><td>—</td></tr>
+        <tr class="tbl-self"><td>{{ a.title }} (이 입찰)</td><td>{{ a.dlabel }}{% if a.close_dt %} · {{ a.close_dt[:16] }}{% endif %}</td><td>{{ a.budget_card or '원문 확인' }}</td><td>—</td></tr>
         {% for c in compare %}<tr><td><a href="/bid/notice/{{ c.id }}/">{{ c.title }}</a><small>{{ c.org }}</small></td><td>{{ c.dlabel }}{% if c.deadline %} · {{ c.deadline }}{% endif %}</td><td>{{ c.amount or '원문 확인' }}</td><td>{{ c.why }}</td></tr>{% endfor %}
       </tbody>
     </table></div>
